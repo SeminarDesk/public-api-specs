@@ -3478,7 +3478,11 @@
           },
           "withdrawalUrl": {
             "description": "Optional URL to an externally hosted withdrawal form (\"Widerrufsformular\"), required by § 356a BGB for distance contracts concluded via online interfaces (effective 19 June 2026). Empty when not configured by the tenant.",
-            "$ref": "#/components/schemas/LocalizedString"
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LocalizedString"
+              }
+            ]
           },
           "pricesInfo": {
             "$ref": "#/components/schemas/TenantInfo_pricesInfo"
@@ -4348,9 +4352,8 @@
           },
           "confirmationUrl": {
             "type": "string",
-            "description": "Note: The API will replace the string `{token}` with the confirmation token",
-            "format": "uri",
-            "example": "https://booking.seminardesk.de/demo/confirmation/{token}"
+            "description": "Note: The API will replace the string `{Token}` with the confirmation token",
+            "example": "https://booking.seminardesk.de/demo/confirmation/{Token}"
           },
           "labelIds": {
             "type": "array",
@@ -4404,9 +4407,8 @@
           },
           "confirmationUrl": {
             "type": "string",
-            "description": "Note: The API will replace the string `{token}` with the confirmation token",
-            "format": "uri",
-            "example": "https://booking.seminardesk.de/demo/confirmation/{token}"
+            "description": "Note: The API will replace the string `{Token}` with the confirmation token",
+            "example": "https://booking.seminardesk.de/demo/confirmation/{Token}"
           }
         }
       },
@@ -4449,9 +4451,8 @@
           },
           "passwordUrl": {
             "type": "string",
-            "description": "Note: The API will replace the string `{token}` with the reset token",
-            "format": "uri",
-            "example": "https://booking.seminardesk.de/demo/account/password/{token}"
+            "description": "Note: The API will replace the string `{Token}` with the reset token",
+            "example": "https://booking.seminardesk.de/demo/account/password/{Token}"
           }
         }
       },
@@ -4651,25 +4652,25 @@
             "type": "string",
             "description": "Link to the first page of this list",
             "format": "url",
-            "example": "https://{{tenantId}}.seminardesk.de/api/...?page[number]=1&page[size]=20"
+            "example": "https://demo.seminardesk.de/api/eventDates?page[number]=1&page[size]=20"
           },
           "lastPage": {
             "type": "string",
             "description": "Link to the last page of this list",
             "format": "url",
-            "example": "https://{{tenantId}}.seminardesk.de/api/...?page[number]=3&page[size]=20"
+            "example": "https://demo.seminardesk.de/api/eventDates?page[number]=3&page[size]=20"
           },
           "nextPage": {
             "type": "string",
             "description": "Link to the next page of this list \u2013 or null if it is already the last one",
             "format": "url",
-            "example": "https://{{tenantId}}.seminardesk.de/api/...?page[number]=2&page[size]=20"
+            "example": "https://demo.seminardesk.de/api/eventDates?page[number]=3&page[size]=20"
           },
           "previousPage": {
             "type": "string",
             "description": "Link to the previous page of this list \u2013 or null if it is already the first one",
             "format": "url",
-            "example": "null"
+            "example": "https://demo.seminardesk.de/api/eventDates?page[number]=1&page[size]=20"
           }
         }
       },
