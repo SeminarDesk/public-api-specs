@@ -1327,7 +1327,7 @@
             }
           },
           "400": {
-            "description": "Error response - booking could not be created. See `message` and `errors` for details.",
+            "description": "Error response - booking could not be created. See `message` and `errors` for details. Error code `105` means that an event date has not enough spots left for all participants of the booking. The booking is then refused as a whole, and nothing is booked on any of its event dates.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4734,11 +4734,11 @@
         "properties": {
           "code": {
             "type": "integer",
-            "description": "Error code. `301` is the validation error for an invalid date of birth, for example a date after the guest's arrival."
+            "description": "Error code. `301` is the validation error for an invalid date of birth, for example a date after the guest's arrival. `105` means that not all participants of the booking fit into an event date before it switches to the waitlist or to fully booked. The participants are checked only for event dates whose booking status is updated automatically. The code also occurs when an event date became fully booked while the booking was submitted. There is one error per affected event date. Companions do not count as participants. Bookings that go to the waitlist are not checked. The number of free spots is not returned."
           },
           "field": {
             "type": "string",
-            "description": "Payload field the error refers to. For code `301` this is `booker.dateOfBirth` or `{guestId}.dateOfBirth`, where `{guestId}` is the `id` of the guest in `additionalGuests`."
+            "description": "Payload field the error refers to. For code `301` this is `booker.dateOfBirth` or `{guestId}.dateOfBirth`, where `{guestId}` is the `id` of the guest in `additionalGuests`. For code `105` it is empty; `message` names the event date."
           },
           "message": {
             "type": "string"
